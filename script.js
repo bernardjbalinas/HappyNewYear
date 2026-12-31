@@ -15,7 +15,7 @@ const CONFIG = {
 
   // 2. Short personalized message (locked screen & unlocked header)
   lockedMessage:
-    "Bago maghatinggabi, I made you this page, isang tahimik na surpresa ko para sayo. Pagpatak ng alas dose, malalaman mo na ang nilalaman nito. Sana magustuhan mo.",
+    "Bago maghatinggabi, I made you this page, isang surpresa ko para sayo. You might hate me kasi di mo to mabubuksan unless dumating na ang tamang oras. Pero pagpatak naman ng alas dose, malalaman mo na ang nilalaman nito. Syempre para sa New Year to eh. Sana magustuhan mo.",
   unlockedMessage:
     "Alam kong mainipin ka but still you made it to midnight. I made you this poem. Not a perfect one but I poured my heart and soul in writing this. I hope this poem reminds you how precious you are, lalo na sakin.",
 
@@ -57,9 +57,9 @@ God knows I’ll spend my whole life near.`,
   nextPageButtonText: "One More Thing →",
 
   leadinEyebrow: "One Last Thing",
-  leadinHeading: "Gusto ko to sabihin sayo sa personal",
+  leadinHeading: "May gusto ako sabihin sayo sa personal",
   leadinMessage:
-    "I put the poem on paper because some words deserve to be kept forever. Pero yung iaask ko sana sayo is better done not on a screen.",
+    "I wrote the poem because some words deserve to be kept forever. Pero yung iaask ko sana sayo is better done not on a screen.",
   leadinCallout:
     "When you finish reading this, send me a message and ask me about it..",
   leadinSignature: "— Berns",
