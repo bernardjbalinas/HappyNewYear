@@ -3,12 +3,12 @@
 // =========================================================
 const CONFIG = {
   // Exact unlock time: January 1, 2027, 12:00 AM Philippine Time (UTC+8)
-  unlockTime: "2026-01-01T00:00:00+08:00",
+  unlockTime: "2027-01-01T00:00:00+08:00",
   timeZone: "Asia/Manila",
 
   // Keeps the page locked if offline so device-clock changes can't bypass it.
   // Tip: set to false temporarily only if previewing offline on your computer.
-  requireNetworkTime: false,
+  requireNetworkTime: true,
 
   // 1. Greeting
   greeting: "Happy New Year,",
