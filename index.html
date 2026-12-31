@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For You — New Year's Eve</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="stars" aria-hidden="true"></div>
+  <audio id="bg-music" preload="auto"></audio>
+
+  <main class="container">
+    <!-- PERSISTENT MUSIC PLAYER (HIDDEN IF NO TRACK IS SET) -->
+    <div id="music-bar" class="music-bar hidden" role="region" aria-label="Background music player">
+      <button
+        id="music-toggle"
+        class="music-toggle"
+        type="button"
+        aria-label="Play music"
+        aria-pressed="false"
+      >
+        <svg id="music-icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M8 5.5v13l11-6.5L8 5.5z" />
+        </svg>
+        <svg id="music-icon-pause" class="hidden" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <rect x="6.5" y="5" width="4" height="14" rx="1" />
+          <rect x="13.5" y="5" width="4" height="14" rx="1" />
+        </svg>
+      </button>
+
+      <div class="music-meta">
+        <span id="music-title" class="music-title">Our Song</span>
+        <span id="music-subtitle" class="music-subtitle">Tap anywhere to play</span>
+      </div>
+
+      <div class="eq" aria-hidden="true">
+        <span class="eq-bar"></span>
+        <span class="eq-bar"></span>
+        <span class="eq-bar"></span>
+      </div>
+
+      <div class="music-progress-track" aria-hidden="true">
+        <div id="music-progress" class="music-progress"></div>
+      </div>
+    </div>
+
+    <!-- STATE 0: VERIFYING LIVE NETWORK TIME -->
+    <section id="loading-view" class="card" aria-live="polite">
+      <div class="spinner" aria-hidden="true"></div>
+      <p class="eyebrow">Just a Moment</p>
+      <p class="subtitle">Checking the real time before opening your page...</p>
+    </section>
+
+    <!-- STATE 0B: OFFLINE / TIME VERIFICATION FAILED -->
+    <section id="offline-view" class="card hidden" aria-live="polite">
+      <div class="icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M12 7v5l3 2" />
+        </svg>
+      </div>
+      <p class="eyebrow">Connection Needed</p>
+      <h1>Couldn't Verify the Time</h1>
+      <p class="subtitle">
+        Please check your internet connection and tap below so we can confirm the real clock.
+      </p>
+      <button id="retry-btn" class="retry-btn" type="button">Try Again</button>
+    </section>
+
+    <!-- STATE 1: LOCKED BEFORE MIDNIGHT -->
+    <section id="locked-view" class="card hidden" aria-live="polite">
+      <div class="icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="4" y="11" width="16" height="10" rx="2" />
+          <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+        </svg>
+      </div>
+      <p class="eyebrow">Sealed Until Midnight</p>
+      <h1 id="locked-greeting"></h1>
+      <p id="locked-message" class="subtitle"></p>
+      <p id="locked-recipient" class="recipient-line"></p>
+
+      <div class="countdown" role="timer" aria-label="Time remaining until unlock">
+        <div class="time-box">
+          <span id="days" class="time-value">00</span>
+          <span class="time-label">Days</span>
+        </div>
+        <div class="time-box">
+          <span id="hours" class="time-value">00</span>
+          <span class="time-label">Hours</span>
+        </div>
+        <div class="time-box">
+          <span id="minutes" class="time-value">00</span>
+          <span class="time-label">Mins</span>
+        </div>
+        <div class="time-box">
+          <span id="seconds" class="time-value">00</span>
+          <span class="time-label">Secs</span>
+        </div>
+      </div>
+
+      <p id="unlock-label" class="meta-note"></p>
+      <p id="time-status" class="status-note"></p>
+    </section>
+
+    <!-- STATE 2: PERMANENTLY UNLOCKED (POEM PAGE) -->
+    <section id="poem-view" class="card poem-card hidden" aria-live="polite">
+      <header class="letter-header">
+        <p class="eyebrow">For You, Always</p>
+        <h1 id="unlocked-greeting"></h1>
+        <p id="unlocked-message" class="intro-message"></p>
+        <p id="unlocked-recipient" class="recipient-line"></p>
+      </header>
+
+      <div class="divider" aria-hidden="true"></div>
+
+      <h2 id="poem-title" class="poem-title"></h2>
+      <div id="poem-body" class="poem-body"></div>
+      <p id="poem-signature" class="poem-signature"></p>
+
+      <div class="poem-footer">
+        <div class="divider" aria-hidden="true"></div>
+        <button id="next-page-btn" class="btn-primary" type="button">
+          One More Thing →
+        </button>
+      </div>
+    </section>
+
+    <!-- STATE 3: LEAD-IN TO ASK HER LIVE -->
+    <section id="leadin-view" class="card leadin-card hidden" aria-live="polite">
+      <div class="icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M12 20.5s-7.5-4.7-9.5-9.1C1 8.1 3.1 4.5 6.8 4.5c2 0 3.7 1.1 5.2 2.9 1.5-1.8 3.2-2.9 5.2-2.9 3.7 0 5.8 3.6 4.3 6.9-2 4.4-9.5 9.1-9.5 9.1z" />
+        </svg>
+      </div>
+
+      <p id="leadin-eyebrow" class="eyebrow"></p>
+      <h1 id="leadin-heading" class="leadin-heading"></h1>
+      <p id="leadin-message" class="subtitle"></p>
+      <p id="leadin-callout" class="leadin-callout"></p>
+      <p id="leadin-signature" class="poem-signature center-sig"></p>
+
+      <button id="back-to-poem-btn" class="btn-link" type="button">
+        ← Back to the poem
+      </button>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
